@@ -49,11 +49,9 @@ export default defineConfig(({ command, mode }) => {
         filename: 'remoteEntry.js',
         // The views' CSS ships with the remote, so Ki.CL gets it too.
         bundleAllCSS: true,
-        // The page, with routes relative to wherever the host places it, the preview for the home page's cards, and
-        // the plate behind its panel on the experiments page.
+        // The page, with routes relative to wherever the host places it, and the globe for the pages that list it.
         exposes: {
           './client': './src/client/index.tsx',
-          './plate': './src/plate/index.tsx',
           './preview': './src/preview/index.tsx',
         },
         // Where the standalone page mounts them; inside Ki.CL, Ki.CL points them at its own addresses.

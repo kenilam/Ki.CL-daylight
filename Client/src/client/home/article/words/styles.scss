@@ -12,7 +12,7 @@
 
 // On a page wider than tall the drawing takes the right of the column
 // (context/orb/layout.ts), so the line keeps to the left half beside it.
-.kicl--daylight__words__lede {
+.kicl--daylight__words__description {
   max-inline-size: min(100%, var(--kicl-columns-8));
 
   @media (orientation: landscape) {
