@@ -1,9 +1,6 @@
 /** The place the globe faces, matched against its `context` as a slug. */
 const PARAM = 'context';
 
-/** Sent when the API ends the session, so the standalone shell starts a new one. */
-const SESSION_ENDED = 'kicl:session-ended';
-
 /** Root of every class this remote owns. */
 const CLASS_NAME = 'kicl--daylight';
 
@@ -90,4 +87,4 @@ const toSlug = ({ context }: Pick<Place, 'context'>): string => {
   return context.replaceAll('_', '-');
 };
 
-export { CLASS_NAME, PARAM, PLACES, SESSION_ENDED, TICK_MS, toSlug };
+export { CLASS_NAME, PARAM, PLACES, TICK_MS, toSlug };
