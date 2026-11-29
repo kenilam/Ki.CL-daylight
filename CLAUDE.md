@@ -21,6 +21,7 @@ make lint
 ## Client
 
 - `Client/src/client`, exposed as `./client`: `Daylight`, with routes relative to wherever the host places it (`:context?`, and anything else back to the bare path). `client/context` works out that place from the route, and every link to a place builds on it. The back link is what the nearest parent route's `handle.back` returns, the way React Router builds breadcrumbs.
-- `Client/src/preview`, exposed as `./preview`: `Preview`, the turning globe for the home page's cards. `Client/src/plate`, exposed as `./plate`: `Plate`, the drawing with no places marked, for the experiments page. Ki.CL loads all three by these names.
+- `Client/src/preview`, exposed as `./preview`: `Preview`, the globe with no places marked, for the pages that list the experiment. With `motion` it turns; without, it holds still on the visitor's place. Ki.CL loads both by these names, and places them where it likes.
+- The name and the one-line description are `experiment` and `description` in `daylight.json`. Ki.CL reads both from this namespace for its cards and link previews, so those two keys are part of this unit's public contract, like its exposed modules.
 - `Client/src/standalone`: the page this repo serves on its own, at the site's root, with its own session gate and Apollo client for the language switcher, set up with Ki.CL-i18n's backend.
 - Words: `Client/src/locales/en-US/daylight.json`, sent to Ki.CL-i18n by the `Words` step before each deploy, and by `make words` to the local service.

@@ -59,8 +59,8 @@ const Words: React.FunctionComponent = () => {
         >
           {t('experiment')}
         </Heading>
-        <Text className={`${CLASS_NAME}__lede`} is='p'>
-          {t('lede')}
+        <Text className={`${CLASS_NAME}__description`} is='p'>
+          {t('description')}
         </Text>
       </header>
     </Layout>

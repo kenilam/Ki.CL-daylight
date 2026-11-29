@@ -8,12 +8,12 @@ const STEP_DEGREES = 40;
 
 const STEP_MS = 2400;
 
-const useTurn = (start: Coordinates) => {
+const useTurn = ({ motion, start }: { motion: boolean; start: Coordinates }) => {
   const { prefersReducedMotion } = useResponsive();
   const [centre, setCentre] = useState(start);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
+    if (!motion || prefersReducedMotion) {
       return;
     }
 
@@ -26,7 +26,7 @@ const useTurn = (start: Coordinates) => {
     return () => {
       window.clearInterval(interval);
     };
-  }, [prefersReducedMotion]);
+  }, [motion, prefersReducedMotion]);
 
   return centre;
 };

@@ -7,16 +7,16 @@ import { useTurn } from './use-turn';
 
 const NO_PLACES = [] as const;
 
-const PreviewProvider: React.FunctionComponent<PropsWithChildren> = ({
-  children,
-}) => {
+const PreviewProvider: React.FunctionComponent<
+  PropsWithChildren<{ motion?: boolean }>
+> = ({ children, motion = false }) => {
   const [date] = useState(() => {
     return new Date();
   });
   const [here] = useState(() => {
     return toNearestHere(date);
   });
-  const centre = useTurn(here);
+  const centre = useTurn({ motion, start: here });
 
   return (
     <OrbProvider

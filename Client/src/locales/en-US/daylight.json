@@ -1,7 +1,7 @@
 {
+  "description": "An ink drawing of the Earth that shows where it’s day and where it’s night right now. Turn it to a city to see the local time there.",
   "experiment": "Daylight",
   "label_places": "Places",
-  "lede": "An ink drawing of the Earth that shows where it’s day and where it’s night right now. Turn it to a city to see the local time there.",
   "light_day": "Day",
   "light_night": "Night",
   "light_twilight": "Twilight",

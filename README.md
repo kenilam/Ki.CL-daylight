@@ -66,8 +66,9 @@ make test          # the sun, the nearest place, the arrows and the picking
   columns. On a wide page the drawing takes at most two thirds of the column
   and sits at its far edge, which leaves a third to the words. On a
   phone the drawing is a little wider than the page and sits below the
-  middle, under the words. On the experiments home the words are at the
-  foot of the panel, so there it sits above the middle.
+  middle, under the words. The preview is centred, and the page that shows
+  it moves it where its own words need, since only that page knows where
+  they are.
 - Raw WebGL with one shader, like the music visualizer, and no three.js.
   The renderer is made once per canvas and refitted on a resize before the
   browser paints. Remaking it on each resize reloaded the land and
