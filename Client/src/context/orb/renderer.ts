@@ -9,6 +9,8 @@ export type Scene = {
   active: number;
   /** The light theme: the sky is paper and its marks are ink. */
   light: boolean;
+  /** A right-to-left page: the drawing sits at the column's left. */
+  rtl: boolean;
   /** Unit vectors in the globe's frame. */
   places: readonly (readonly number[])[];
   seconds: number;
@@ -104,6 +106,7 @@ export function createRenderer(
     drop: at('uDrop'),
     light: at('uLight'),
     places: at('uPlaces'),
+    rtl: at('uRtl'),
     seconds: at('uSeconds'),
     size: at('uSize'),
     sun: at('uSun'),
@@ -138,6 +141,7 @@ export function createRenderer(
       gl.uniform1i(uniforms.count, Math.min(scene.places.length, MAX_PLACES));
       gl.uniform1i(uniforms.active, scene.active);
       gl.uniform1f(uniforms.light, scene.light ? 1 : 0);
+      gl.uniform1f(uniforms.rtl, scene.rtl ? 1 : 0);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);

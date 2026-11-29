@@ -9,8 +9,8 @@ const LONDON = { latitude: 51.5, longitude: -0.1 };
 const LAGOS = { latitude: 6.5, longitude: 3.4 };
 const TOKYO = { latitude: 35.7, longitude: 139.7 };
 const places = [LONDON, LAGOS, TOKYO].map(toVector);
-const wide = { column: 1280, height: 800, width: 1400 };
-const tall = { column: 1280, height: 800, width: 400 };
+const wide = { column: 1280, height: 800, rtl: false, width: 1400 };
+const tall = { column: 1280, height: 800, rtl: false, width: 400 };
 
 test('the place the globe faces is under the middle of the drawing', () => {
   const { x, y } = toFrame(wide);
@@ -41,5 +41,23 @@ test('nothing is picked off the globe or in open sea', () => {
   assert.equal(
     toPlaceAt({ ...wide, places, view, x: x - size * GLOBE * 0.6, y }),
     -1
+  );
+});
+
+test('on a right-to-left page the drawing sits as far left as it sits right otherwise', () => {
+  const ltr = toFrame(wide);
+  const rtl = toFrame({ ...wide, rtl: true });
+
+  assert.equal(rtl.x, wide.width - ltr.x);
+  assert.equal(
+    toPlaceAt({
+      ...wide,
+      places,
+      rtl: true,
+      view: toView(LONDON),
+      x: rtl.x,
+      y: rtl.y,
+    }),
+    0
   );
 });

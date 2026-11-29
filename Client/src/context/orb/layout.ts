@@ -27,19 +27,22 @@ type Page = {
   /** Used in place of `TALL_DROP`. Less than nothing lifts the drawing above the middle. */
   drop?: number;
   height: number;
+  /** A right-to-left page: the column's far edge, where the drawing sits, is its left. */
+  rtl: boolean;
   width: number;
 };
 
 /** The drawing's height and its middle, measured from the page's top left. */
-function toFrame({ column, drop = TALL_DROP, height, width }: Page) {
+function toFrame({ column, drop = TALL_DROP, height, rtl, width }: Page) {
   const wide = width > height;
+  const end = rtl ? -1 : 1;
   const within = Math.min(width, column);
   const fit = Math.min(width, height) * FIT;
   const size = wide ? Math.min(fit, within * COLUMN_SHARE) : fit * TALL_SCALE;
 
   return {
     size,
-    x: width / 2 + (wide ? (within - size) / 2 : 0),
+    x: width / 2 + (wide ? (end * (within - size)) / 2 : 0),
     y: height / 2 + (wide ? 0 : height * drop),
   };
 }

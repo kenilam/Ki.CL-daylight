@@ -59,7 +59,7 @@ const Words: React.FunctionComponent = () => {
         >
           {t('experiment')}
         </Heading>
-        <Text className='kicl-max-inline-size-columns-8' is='p'>
+        <Text className={`${CLASS_NAME}__lede`} is='p'>
           {t('lede')}
         </Text>
       </header>
