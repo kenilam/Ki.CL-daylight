@@ -9,3 +9,13 @@
     var(--kicl-color-orange) calc(#{$night} + 20%)
   );
 }
+
+// On a page wider than tall the drawing takes the right of the column
+// (context/orb/layout.ts), so the line keeps to the left half beside it.
+.kicl--daylight__words__lede {
+  max-inline-size: min(100%, var(--kicl-columns-8));
+
+  @media (orientation: landscape) {
+    max-inline-size: 50%;
+  }
+}

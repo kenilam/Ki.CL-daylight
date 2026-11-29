@@ -97,6 +97,7 @@ export function useOrb({ canvas, height, width }: Props): {
       drop,
       height,
       places: places.map(toVector),
+      rtl: style.direction === 'rtl',
       view: toView(facing.current),
       width,
       x: event.clientX - left,
@@ -152,10 +153,9 @@ export function useOrb({ canvas, height, width }: Props): {
       const rem = parseFloat(
         getComputedStyle(document.documentElement).fontSize
       );
-      const column =
-        parseFloat(getComputedStyle(canvas).getPropertyValue(COLUMN)) *
-        rem *
-        ratio;
+      // A live declaration, so the drawing moves when the page's direction changes with its language.
+      const style = getComputedStyle(canvas);
+      const column = parseFloat(style.getPropertyValue(COLUMN)) * rem * ratio;
 
       dispose = renderer.dispose;
 
@@ -194,6 +194,7 @@ export function useOrb({ canvas, height, width }: Props): {
           active: scene.current.active,
           light: scene.current.light,
           places: scene.current.places.map(toVector),
+          rtl: style.direction === 'rtl',
           seconds: still.matches ? 0 : (now - start) / 1000,
           sun,
           sunSeen: toSeen(sun, view),
