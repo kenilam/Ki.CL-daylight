@@ -1,0 +1,22 @@
+{
+  "experiment": "Daylight",
+  "label_places": "Places",
+  "lede": "An ink drawing of the Earth that shows where it’s day and where it’s night right now. Turn it to a city to see the local time there.",
+  "light_day": "Day",
+  "light_night": "Night",
+  "light_twilight": "Twilight",
+  "place_hong_kong": "Hong Kong",
+  "place_lagos": "Lagos",
+  "place_london": "London",
+  "place_los_angeles": "Los Angeles",
+  "place_mumbai": "Mumbai",
+  "place_new_york": "New York",
+  "place_sao_paulo": "São Paulo",
+  "place_sydney": "Sydney",
+  "place_tokyo": "Tokyo",
+  "session_failed": "Could not start a session",
+  "session_later": "Try again later.",
+  "session_limited": "Could not start a session right now",
+  "session_rejected": "Could not confirm you are human",
+  "session_retry": "Reload to try again."
+}

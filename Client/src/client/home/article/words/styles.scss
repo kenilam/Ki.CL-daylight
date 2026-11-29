@@ -1,0 +1,11 @@
+// The title runs from the moon's blue to the sun's orange, toward where the
+// sun is, and the blue takes as much of it as the place has night.
+.kicl--daylight__words__title {
+  $night: var(--kicl--daylight--night, 50%);
+
+  background-image: linear-gradient(
+    var(--kicl--daylight--bearing, 90deg),
+    var(--kicl-color-blue) calc(#{$night} - 20%),
+    var(--kicl-color-orange) calc(#{$night} + 20%)
+  );
+}
