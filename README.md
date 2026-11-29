@@ -11,10 +11,12 @@ It is a federated remote that Ki.CL places on the site, served by a small servic
 ## Running it
 
 ```bash
-make start         # first run: copies .env.template, installs, and runs the standalone page on port 3700
-make run.server    # the service on port 3701, serving the built remote at /client
+make start         # first run: copies .env.template to .env and stops; fill in every value, then run it again
+make run.server    # the service on DAYLIGHT_SERVER_PORT, serving the built remote at /client
 make test          # the sun, the nearest place, the arrows and the picking
 ```
+
+`make start` runs the standalone page on `PORT` once `.env` is filled in. `.env.template` lists every name, and `CLAUDE.md` says what each one is.
 
 ## How the pieces fit
 

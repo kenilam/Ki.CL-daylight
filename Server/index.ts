@@ -1,4 +1,4 @@
-import './environment.js';
+import * as environment from './environment.js';
 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,8 +9,6 @@ import { precompressed } from './precompressed.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-const PORT =
-  Number(process.env.DAYLIGHT_SERVER_PORT || process.env.PORT) || 3701;
 const DIST = path.join(root, 'Client/dist');
 
 const app = express();
@@ -30,6 +28,6 @@ app.use(
   })
 );
 
-app.listen(PORT, () => {
-  console.log(`Daylight on ${PORT}`);
+app.listen(environment.PORT, () => {
+  console.log(`Daylight on ${environment.PORT}`);
 });
