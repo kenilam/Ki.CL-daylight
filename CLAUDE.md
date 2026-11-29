@@ -9,6 +9,7 @@ make start            # first run: copies .env.template, installs, runs the stan
 make run              # the standalone page on PORT (3700)
 make run.server       # the service on DAYLIGHT_SERVER_PORT (3701)
 make test             # node:test through tsx
+make words            # this repo's English to the local Ki.CL-i18n at I18N_URL; words.prune a release later
 make typecheck        # both workspaces
 make lint
 ```
@@ -22,4 +23,4 @@ make lint
 - `Client/src/client`, exposed as `./client`: `Daylight`, with routes relative to wherever the host places it (`:context?`, and anything else back to the bare path). `client/context` works out that place from the route, and every link to a place builds on it. The back link is what the nearest parent route's `handle.back` returns, the way React Router builds breadcrumbs.
 - `Client/src/preview`, exposed as `./preview`: `Preview`, the turning globe for the home page's cards. `Client/src/plate`, exposed as `./plate`: `Plate`, the drawing with no places marked, for the experiments page. Ki.CL loads all three by these names.
 - `Client/src/standalone`: the page this repo serves on its own, at the site's root, with its own session gate and Apollo client for the language switcher, set up with Ki.CL-i18n's backend.
-- Words: `Client/src/locales/en-US/daylight.json`, sent to Ki.CL-i18n by the `Words` step before each deploy.
+- Words: `Client/src/locales/en-US/daylight.json`, sent to Ki.CL-i18n by the `Words` step before each deploy, and by `make words` to the local service.
