@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 import express from 'express';
 
+import * as clientKey from './client-key.js';
 import { precompressed } from './precompressed.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -12,6 +13,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(root, 'Client/dist');
 
 const app = express();
+
+app.use(clientKey.check);
 
 app.use(
   '/client',
