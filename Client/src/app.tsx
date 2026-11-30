@@ -15,7 +15,7 @@ import { Daylight } from 'daylight/client';
 import { Header } from './header';
 import { Session } from './session';
 
-const Standalone: React.FunctionComponent = () => {
+const App: React.FunctionComponent = () => {
   useResponsive();
 
   return (
@@ -30,4 +30,4 @@ const Standalone: React.FunctionComponent = () => {
   );
 };
 
-export { Standalone };
+export { App };

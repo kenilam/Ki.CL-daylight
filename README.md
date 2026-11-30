@@ -16,7 +16,7 @@ make run.server    # the service on DAYLIGHT_SERVER_PORT, serving the built remo
 make test          # the sun, the nearest place, the arrows and the picking
 ```
 
-`make start` runs the standalone page on `PORT` once `.env` is filled in. `.env.template` lists every name, and `CLAUDE.md` says what each one is.
+`make start` runs the page on `PORT` once `.env` is filled in. `.env.template` lists every name, and `CLAUDE.md` says what each one is.
 
 ## How the pieces fit
 
