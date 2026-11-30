@@ -110,7 +110,7 @@ make test          # the sun, the nearest place, the arrows and the picking
 
 ## Release
 
-A merge into `develop` runs `cloudbuild.yaml` on the `ki-cl-daylight-develop` trigger, which deploys `ki-cl-daylight-dev`. The Release workflow fast-forwards `main` to `develop`, and `ki-cl-daylight-main` deploys `ki-cl-daylight`. Each build stops if the service lets anyone invoke it (`Private`), then sends its English (`Words`) and deploys.
+A merge into `develop` runs `cloudbuild.yaml` on the `ki-cl-daylight-develop` trigger, which deploys `ki-cl-daylight-dev`. The Release workflow fast-forwards `main` to `develop`, and `ki-cl-daylight-main` deploys `ki-cl-daylight`. Each build then sends its English (`Words`) and deploys.
 
 GitHub hasn't registered the Release workflow in this repo yet, so until it does, `main` moves with `git push origin origin/develop:main`.
 
