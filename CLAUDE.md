@@ -21,6 +21,7 @@ Every value that changes between machines or deployments comes from `.env`, and 
 - `PORT` is the standalone page's port. `DAYLIGHT_SERVER_PORT` is this service's, since the page holds `PORT` locally. Cloud Run sets only `PORT`, and the service takes it there.
 - `KICL_API_URL` is the api the page's `/api` goes to, such as dev's, and `TURNSTILE_SITE_KEY` is that api's Turnstile site key. Left empty, the page runs its own slim api, which reads the service records from the registry folder at `REGISTRY` (a leading `~` is your home folder).
 - `KICL_API_CLIENT_URL`, `KICL_DESIGN_URL` and `KICL_I18N_URL` are the units the page places at `/api/client`, `/design` and `/i18n`, and where `make types` downloads their types. `KICL_CORE_URL` is core, for `/assets`. `KICL_DAYLIGHT_URL` is this repo's own service, for `/daylight`.
+- `KICL_CLIENT_KEY` is the key every service checks first. The page's proxy sends it as `x-client-key` on every route, and `make types` sends it with each download, so a browser never sees it. It is the key of the environment the URLs point at.
 - `I18N_URL` is the local Ki.CL-i18n service that `make words` sends this repo's English to.
 
 ## Server
