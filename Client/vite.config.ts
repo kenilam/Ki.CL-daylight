@@ -17,14 +17,21 @@ import { UNITS } from './src/standalone/units';
 const root = path.dirname(fileURLToPath(import.meta.url));
 const envDir = path.resolve(root, '..');
 
-const route = (
-  address: string,
-  target: string,
-  to = ''
-): Record<string, ProxyOptions> => {
+const route = ({
+  address,
+  target,
+  key,
+  to = '',
+}: {
+  address: string;
+  target: string;
+  key: string;
+  to?: string;
+}): Record<string, ProxyOptions> => {
   return {
     [address]: {
       changeOrigin: true,
+      headers: { 'x-client-key': key },
       target,
       ws: true,
       rewrite: (requested) => {
@@ -49,18 +56,40 @@ export default defineConfig(({ command, mode }) => {
   // The dev server's values are read only when it serves, so a build runs without them, as in CI and the image.
   const serve = command === 'serve';
   const server = (): ServerOptions => {
-    const service = read(UNITS.daylight.env);
+    const key = read('KICL_CLIENT_KEY');
 
     return {
       port: Number(read('PORT')),
       strictPort: true,
       proxy: {
-        ...route('/api/client', read(UNITS.api.env), '/client'),
-        ...(apiUrl ? route('/api', apiUrl) : {}),
-        ...route(UNITS.daylight.address, service),
-        ...route(UNITS.design.address, read(UNITS.design.env)),
-        ...route(UNITS.i18n.address, read(UNITS.i18n.env)),
-        ...route('/assets', read('KICL_CORE_URL'), '/assets'),
+        ...route({
+          address: '/api/client',
+          target: read(UNITS.api.env),
+          key,
+          to: '/client',
+        }),
+        ...(apiUrl ? route({ address: '/api', target: apiUrl, key }) : {}),
+        ...route({
+          address: UNITS.daylight.address,
+          target: read(UNITS.daylight.env),
+          key,
+        }),
+        ...route({
+          address: UNITS.design.address,
+          target: read(UNITS.design.env),
+          key,
+        }),
+        ...route({
+          address: UNITS.i18n.address,
+          target: read(UNITS.i18n.env),
+          key,
+        }),
+        ...route({
+          address: '/assets',
+          target: read('KICL_CORE_URL'),
+          key,
+          to: '/assets',
+        }),
       },
     };
   };
