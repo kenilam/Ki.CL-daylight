@@ -52,7 +52,6 @@ export default defineConfig(({ command, mode }) => {
 
     return value;
   };
-  const apiUrl = env.KICL_API_URL;
   // The dev server's values are read only when it serves, so a build runs without them, as in CI and the image.
   const serve = command === 'serve';
   const server = (): ServerOptions => {
@@ -68,7 +67,6 @@ export default defineConfig(({ command, mode }) => {
           key,
           to: '/client',
         }),
-        ...(apiUrl ? route({ address: '/api', target: apiUrl, key }) : {}),
         ...route({
           address: UNITS.daylight.address,
           target: read(UNITS.daylight.env),
@@ -97,11 +95,6 @@ export default defineConfig(({ command, mode }) => {
   return {
     // Relative, so the remote works wherever the host places it.
     base: './',
-    define: {
-      'import.meta.env.TURNSTILE_SITE_KEY': JSON.stringify(
-        apiUrl ? read('TURNSTILE_SITE_KEY') : ''
-      ),
-    },
     envDir,
     css: {
       preprocessorOptions: {
@@ -119,7 +112,9 @@ export default defineConfig(({ command, mode }) => {
     plugins: [
       // A .gz and a .br beside each built file, which the server sends as they are.
       compression({ algorithms: ['gzip', 'brotliCompress'] }),
-      serve && !apiUrl ? api(read('REGISTRY')) : null,
+      serve
+        ? api({ registry: read('REGISTRY'), key: read('KICL_CLIENT_KEY') })
+        : null,
       react(),
       federation({
         name: 'daylight',
