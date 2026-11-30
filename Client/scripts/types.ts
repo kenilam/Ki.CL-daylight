@@ -24,7 +24,7 @@ const read = (name: string) => {
 const folder = path.resolve(root, '@mf-types');
 const headers = { 'x-client-key': read('KICL_CLIENT_KEY') };
 const UNITS = {
-  api: { root: read('KICL_API_CLIENT_URL'), file: 'types' },
+  api: { root: read('KICL_API_URL'), file: 'types' },
   design: { root: read('KICL_DESIGN_URL'), file: 'types' },
   i18n: { root: read('KICL_I18N_URL'), file: '@mf-types' },
 };
