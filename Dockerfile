@@ -1,7 +1,7 @@
 # Daylight image for Cloud Run: the built remote at /client. Ki.CL's server is
 # the only caller.
 
-FROM node:24-slim
+FROM node:26-slim
 
 WORKDIR /src
 
