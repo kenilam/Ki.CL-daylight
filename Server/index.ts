@@ -1,16 +1,13 @@
 import * as environment from './environment.js';
 
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import express from 'express';
 
 import * as clientKey from './client-key.js';
 import { precompressed } from './precompressed.js';
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-
-const DIST = path.join(root, 'Client/dist');
+const DIST = path.resolve('Client/dist');
 
 const app = express();
 

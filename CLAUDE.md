@@ -27,6 +27,7 @@ Every value that changes between machines or deployments comes from `.env`, and 
 ## Server
 
 - `Server/index.ts` serves the built remote at `/client`, sending the `.br` or `.gz` the build wrote beside each file (`Server/precompressed.ts`). Hashed assets are cached for a year, the rest revalidated. It checks one thing first: every request must carry `x-client-key` matching `KICL_CLIENT_KEY` (`Server/client-key.ts`). Cloud Run lets anyone reach it, so the key is what keeps it closed.
+- The image bundles the server with esbuild (`yarn build:server`, into `Server/dist/index.js`) and starts it with `node` alone. Starting it through `yarn serve` kept two yarn processes, tsx's CLI and esbuild running beside it, about 140 MiB in a 512 MiB container. The server runs from the repo root, in the image and under `yarn serve`, and opens its files by paths from there (`Client/dist`, `.env`), because inside the bundle every module's `import.meta.url` is the bundle's own.
 
 ## Client
 
