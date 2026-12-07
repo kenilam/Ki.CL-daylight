@@ -14,6 +14,9 @@
   "place_sao_paulo": "São Paulo",
   "place_sydney": "Sydney",
   "place_tokyo": "Tokyo",
+  "session_cookies": "Allow cookies for this site, then try again.",
+  "session_ended": "You were signed out",
   "session_failed": "Could not start a session",
+  "session_guest": "Your session ended, so you're browsing as a guest. Sign in again to use your account.",
   "session_retry": "Reload to try again."
 }
