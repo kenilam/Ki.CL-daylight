@@ -33,7 +33,7 @@ Every value that changes between machines or deployments comes from `.env`, and 
 
 - `Client/src/client`, exposed as `./client`: `Daylight`, with routes relative to wherever the host places it (`:context?`, and anything else back to the bare path). `client/context` works out that place from the route, and every link to a place builds on it. The back link is what the nearest parent route's `handle.back` returns, the way React Router builds breadcrumbs.
 - `Client/src/preview`, exposed as `./preview`: `Preview`, the globe with no places marked, for the pages that list the experiment. With `motion` it turns; without, it holds still on the visitor's place. Ki.CL loads both by these names, and places them where it likes.
-- The name and the one-line description are `experiment` and `description` in `daylight.json`. Ki.CL reads both from this namespace for its cards and link previews, so those two keys are part of this unit's public contract, like its exposed modules.
+- The name and the one-line description are `experiment` and `description` in `daylight.json`. Ki.CL reads both from this namespace for its cards and link previews, so those two keys are part of this unit's public contract, like its exposed modules. `summary` is part of it too: a paragraph Ki.CL writes into the page and its Markdown twin for a reader that can't run the page, so it has no placeholder in it.
 - Words: `Client/src/locales/en-US/daylight.json`, sent to Ki.CL-i18n by the `Words` step before each deploy, and by `make words` to the local service.
 
 ## The page
