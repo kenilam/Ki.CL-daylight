@@ -17,6 +17,6 @@
   "session_cookies": "Allow cookies for this site, then try again.",
   "session_ended": "You were signed out",
   "session_failed": "Could not start a session",
-  "session_guest": "Your session ended, so you're browsing as a guest. Sign in again to use your account.",
+  "session_guest": "Your session ended, so you’re browsing as a guest. Sign in again to use your account.",
   "summary": "Daylight draws the Earth as an ink drawing in two colors, lit by where the sun is right now. Paper is day and black is night. One fragment shader draws the globe, the rays, the sun, the moon and the stars, and the sun’s position comes from the clock alone, right to about a degree. The globe can be dragged, and picking one of nine cities turns it there and shows whether it’s day, twilight or night."
 }
