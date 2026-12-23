@@ -10,7 +10,7 @@ steps:
   # Sends this repo's English to Ki.CL-i18n before the code that reads it goes live. Dev translates
   # what's new at once and production copies dev's translations; a failure is left to the nightly run.
   - id: Words
-    name: node:24-slim
+    name: node:26-slim
     entrypoint: node
     allowFailure: true
     env:
